@@ -2,9 +2,9 @@ import math
 import questionary
 from questionary import Choice
 from core.lead.search import suggest_categories
-from conf import config
+from conf import config_json
 
-system = config["system"]
+system = config_json["system"]
 
 def _required(value: str):
     return bool(value.strip()) or "Preencha este campo."

@@ -32,7 +32,6 @@ def _serialize(lead) -> dict:
         "created_at": lead.created_at.isoformat(),
     }
 
-
 def _export_csv(path: Path, rows: list[dict]):
     with path.open("w", encoding="utf-8-sig", newline="") as file:
         writer = csv.DictWriter(
@@ -61,7 +60,6 @@ def _export_csv(path: Path, rows: list[dict]):
 
             writer.writerow(csv_row)
 
-
 def _export_json(path: Path, rows: list[dict]):
     with path.open("w", encoding="utf-8") as file:
         json.dump(
@@ -71,7 +69,6 @@ def _export_json(path: Path, rows: list[dict]):
             indent=2,
         )
         file.write("\n")
-
 
 def _export_xlsx(path: Path, rows: list[dict]):
     from openpyxl import Workbook
@@ -95,7 +92,6 @@ def _export_xlsx(path: Path, rows: list[dict]):
 
             sheet.append(values)
 
-            # Preserva strings como texto, inclusive as iniciadas por "=".
             for cell in sheet[sheet.max_row]:
                 if isinstance(cell.value, str):
                     cell.data_type = "s"
@@ -136,7 +132,6 @@ def _export_xlsx(path: Path, rows: list[dict]):
         workbook.save(path)
     finally:
         workbook.close()
-
 
 def _export_docx(path: Path, rows: list[dict]):
     from docx import Document
@@ -197,7 +192,6 @@ def _export_docx(path: Path, rows: list[dict]):
             paragraph.add_run(str(value))
 
     document.save(path)
-
 
 def export_leads():
     print("\n[ Export leads ]\n")

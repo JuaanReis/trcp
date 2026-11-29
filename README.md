@@ -62,6 +62,8 @@ Se o projeto tiver `requirements.txt` ou instruções de instalação no `pyproj
 
 ### Iniciar
 
+![print execução](./assets/main_screen.png)
+
 Execute o ponto de entrada definido pelo projeto, a partir da raiz. Se ele for um arquivo, use `python caminho_do_arquivo.py`; se for um pacote com `__main__.py`, use `python -m nome_do_pacote`. Esses nomes são exemplos de formato, não comandos confirmados para esta distribuição.
 
 O ZIP de descoberta isolado não inicia o menu: ele depende de arquivos externos.

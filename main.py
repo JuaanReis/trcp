@@ -1,3 +1,3 @@
-from input import main_menu
+from output import main_menu
 
-main_menu()
+main_menu() 
