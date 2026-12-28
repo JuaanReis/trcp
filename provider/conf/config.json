@@ -2,7 +2,7 @@
     "system": {
         "threads": 2,
         "parts": 2,
-        "bounding_box": "-23.56, -46.65, -23.54, -47.0"
+        "bounding_box": ""
     },
     "api": {
         "version": "1.0.0",
