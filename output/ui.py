@@ -3,6 +3,12 @@ def load_banner():
         return f.read()
 
 def banner():
+    # Windows may start Python with a legacy console encoding such as cp1252.
+    # Reconfigure stdout so the box-drawing characters render in the terminal.
+    import sys
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
     content = load_banner()
     lines = content.splitlines()
 
